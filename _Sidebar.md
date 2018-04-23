@@ -1,0 +1,5 @@
+- [[Home]]
+- [[Docs]]
+  - [[Installation]]
+  - [[FAQs]]
+  - [[How Tos]]
