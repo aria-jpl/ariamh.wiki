@@ -46,6 +46,14 @@ The ARIA Adaptation also includes instances of Docker images that support SAR pr
 * COD
 * LAR
 
+## Ancillary Data
+
+### DEMs
+
+DEMs are used by ISCE in the interferogram processing and geolocation.
+
+SRTMv3 and NED1/13 DEMs should be staged in the adaptation account's S3 bucket.
+
 ## Earthquake Notifications
 
 ### PDL
