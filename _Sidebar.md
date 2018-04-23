@@ -1,5 +1,5 @@
 - [[Home]]
 - [[Docs]]
-  - [[Installation]]
+  - [[ARIA Adaptation]]
   - [[FAQs]]
   - [[How Tos]]
