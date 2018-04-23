@@ -5,5 +5,7 @@ For definitions of terminology used, please refer to our [terminology reference]
 
 # Documentation
 - [[ARIA Adaptation]]
+- [[Area of Interests (AOIs)]]
+- [[USGS NEIC PDL]]
 - [[FAQs]]
 - [[How Tos]]
