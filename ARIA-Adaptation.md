@@ -6,6 +6,16 @@ For definitions of terminology used, please refer to our [terminology reference]
 - Sign up for an account on the [Copernicus Open Access Hub](https://scihub.copernicus.eu/dhus/#/self-registration). The ARIA adaptation requires access to the API Hub provided by Copernicus to query for Sentinel-1 data availability and to download data using the OData API. Information on registration can be found in their [user guide](https://scihub.copernicus.eu/userguide/1SelfRegistration). Note that once you've created your account, it may take about a week to enable access to the [API Hub](https://scihub.copernicus.eu/twiki/do/view/SciHubWebPortal/APIHubDescription). The credentials you create will be used by your ARIA HySDS cluster so don't register as a normal user with your normal email address. Each account is throttled to 2 concurrent downloads so sharing these credentials with users or another cluster will result in [failed queries and downloads from the API](https://scihub.copernicus.eu/userguide/5APIsAndBatchScripting#Download).
 - Sign up for an account on ASF's [Vertex](https://vertex.daac.asf.alaska.edu/#). The ARIA adaptation requires access to ASF's APIs for query and download of Sentinel-1 data. Information on registration can be found at their [Get Started](https://www.asf.alaska.edu/get-data/get-started/) page. You will be required to create an Earthdata Login account to access Vertex. As with your Copernicus account, the credentials you create will be used by your ARIA HySDS cluster so don't register as a normal user with your normal email address.
 
+## Ancillary Data
+
+### DEMs
+
+DEMs are used by ISCE in the interferogram processing and geolocation.
+
+SRTMv3 and NED1 (1 arc-second/30m)/NED13 (1/3 arc-second/10m) DEMs should be staged in the adaptation account's S3 bucket.
+SRTMv3 is available at http://e4ftl01.cr.usgs.gov/MEASURES/SRTMGL1.003/2000.02.11.
+NED1 and NED13 are available at https://lta.cr.usgs.gov/NED.
+
 ## Import Docker images
 
 The ARIA Adaptation also includes instances of Docker images that support SAR processing domain functionality. The key categories of the Docker images are:
@@ -45,15 +55,6 @@ The ARIA Adaptation also includes instances of Docker images that support SAR pr
 * hysds-io-sciflo-topsapp-slcp:release-20180327
 * COD
 * LAR
-
-## Ancillary Data
-
-### DEMs
-
-DEMs are used by ISCE in the interferogram processing and geolocation.
-
-SRTMv3 and NED1/13 DEMs should be staged in the adaptation account's S3 bucket.
-SRTMv3 is available at http://e4ftl01.cr.usgs.gov/MEASURES/SRTMGL1.003/2000.02.11.
 
 ## Earthquake Notifications
 
