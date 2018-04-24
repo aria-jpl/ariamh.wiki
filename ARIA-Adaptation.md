@@ -12,9 +12,9 @@ For definitions of terminology used, please refer to our [terminology reference]
 
 DEMs are used by ISCE in the interferogram processing and geolocation.
 
-SRTMv3 and NED1 (1 arc-second/30m)/NED13 (1/3 arc-second/10m) DEMs should be staged in the adaptation account's S3 bucket.
-SRTMv3 is available at http://e4ftl01.cr.usgs.gov/MEASURES/SRTMGL1.003/2000.02.11.
-NED1 and NED13 are available at https://lta.cr.usgs.gov/NED.
+* SRTMv3 and NED1 (1 arc-second/30m)/NED13 (1/3 arc-second/10m) DEMs should be staged in the adaptation account's S3 bucket.
+* SRTMv3 is available at http://e4ftl01.cr.usgs.gov/MEASURES/SRTMGL1.003/2000.02.11.
+* NED1 and NED13 are available at https://lta.cr.usgs.gov/NED.
 
 ## Import Docker images
 
