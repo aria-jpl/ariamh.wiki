@@ -9,7 +9,6 @@ This first step is setting the generic hybrid-cloud science data system (HySDS).
 * wget script via product release-20180419
 * hysds-io-lw-tosca-notify-by-email:release-20180419
 * purge datasets release 20180419
-* hysds-io-cron:release-20170928
 
 ## Setup ARIA Core
 
@@ -39,6 +38,7 @@ Acquisition scraper jobs runs to query ESA for new S1AB acquisitions, generates 
 ## Setup querying and ingest of Sentinel-1A/1B IW_SLC datasets
 
 ### Use sdscli tool to import the following job type packages (Docker images):
+* hysds-io-cron:release-20170928 #enumerator behind qquery
 * hysds-io-scrape_apihub-opensearch:release-20180129
 * hysds-io-scrape_apihub-stub:release-20180129
 * hysds-io-s1_orbit_crawler:release-20171113
