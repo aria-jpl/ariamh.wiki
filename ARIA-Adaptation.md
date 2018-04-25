@@ -1,10 +1,30 @@
 # Adapting a HySDS Cluster for ARIA
 For definitions of terminology used, please refer to our [terminology reference](https://github.com/hysds/hysds-framework/wiki/Docs#general-hysds-terminology).
 
-## Prerequisites
+## setup HySDS Core
+
+This first step is setting the generic hybrid-cloud science data system (HySDS).
 - You should already have [provisioned a HySDS cluster](https://github.com/hysds/hysds-framework/wiki/Installation). Follow documentation from `Installation` through to `Hello Dataset` to verify that your HySDS cluster is functional and correctly configured.
 - Sign up for an account on the [Copernicus Open Access Hub](https://scihub.copernicus.eu/dhus/#/self-registration). The ARIA adaptation requires access to the API Hub provided by Copernicus to query for Sentinel-1 data availability and to download data using the OData API. Information on registration can be found in their [user guide](https://scihub.copernicus.eu/userguide/1SelfRegistration). Note that once you've created your account, it may take about a week to enable access to the [API Hub](https://scihub.copernicus.eu/twiki/do/view/SciHubWebPortal/APIHubDescription). The credentials you create will be used by your ARIA HySDS cluster so don't register as a normal user with your normal email address. Each account is throttled to 2 concurrent downloads so sharing these credentials with users or another cluster will result in [failed queries and downloads from the API](https://scihub.copernicus.eu/userguide/5APIsAndBatchScripting#Download).
 - Sign up for an account on ASF's [Vertex](https://vertex.daac.asf.alaska.edu/#). The ARIA adaptation requires access to ASF's APIs for query and download of Sentinel-1 data. Information on registration can be found at their [Get Started](https://www.asf.alaska.edu/get-data/get-started/) page. You will be required to create an Earthdata Login account to access Vertex. As with your Copernicus account, the credentials you create will be used by your ARIA HySDS cluster so don't register as a normal user with your normal email address.
+
+### Use sdscli tool to import the following job types Docker images:
+* wget script via product release-20180419
+* hysds-io-lw-tosca-notify-by-email:release-20180419
+* purge datasets release 20180419
+* hysds-io-cron:release-20170928
+
+## Setup ARIA Core
+
+This second step sets up the SAR domain fundamentals such as adding the ability to create areas of interests (AOIs).
+
+The ARIA Adaptation also includes instances of Docker images that support SAR processing domain functionality. The key categories of the Docker images are:
+
+### Use sdscli tool to import the following job types Docker images:
+* hysds-io-lw-tosca-AOI_create:release-20180306
+* hysds-io-lw-tosca-AOI_mega_rules:release-20180306
+* data extract release-20180327
+* spyyderman sling OAuth release-20180129
 
 ## Setup continuous scraping of Sentinel-1A/1B acquisition metadata from ESA
 
@@ -12,15 +32,21 @@ Cron runs periodically to submit acquisition scraper from ESA.
 Acquisition scraper job gets dispatched to verdi compute nodes.
 Acquisition scraper jobs runs to query ESA for new S1AB acquisitions, generates an acquisition-S1-IW_SLC dataset to ingest into facetview/tosca.
 
+### Use sdscli tool to import the following job types Docker images:
+* hysds-io-sling_s1_aqc:release-20180129
+* hysds-io-sling_s1_aqc_list:release-20180129
+
 ## Setup querying and ingest of Sentinel-1A/1B IW_SLC datasets
 
-Use sdscli tool to import the following job types:
-  - create aoi: adds AOI for data system to monitor and pull IW_SLC
-  - qquery: to query SAR data source providers for IW_SLCs
-  - sling: downloads IW_SLC and stages into S3 incoming bucket
-  - ingest IW_SLC: pulls IW_SLC from S3 incoming bucket, extracts metadata, and publishes the extracted IW_SLC into the facetview/tosca catalog.
+### Use sdscli tool to import the following job types Docker images:
+* hysds-io-scrape_apihub-opensearch:release-20180129
+* hysds-io-scrape_apihub-stub:release-20180129
+* hysds-io-s1_orbit_crawler:release-20171113
+* hysds-io-s1_orbit_ingest:release-20171113
+* sling: downloads IW_SLC and stages into S3 incoming bucket
+* qquery: to query SAR data source providers for IW_SLCs
 
-## Ancillary Data
+## Stage Ancillary Data
 
 ### DEMs
 
@@ -33,39 +59,25 @@ DEMs are used by ISCE in the interferogram processing and geolocation.
   * Check the ISCE forum for more information on using NED: http://earthdef.caltech.edu/boards/4/topics/483?r=530 
   * Check the USGS site for more information on NED pixel offsets: http://topochange.cr.usgs.gov/vertical.php
 
-## Import Docker images
+## Set up L2 Interferogram processing pipelines
 
-The ARIA Adaptation also includes instances of Docker images that support SAR processing domain functionality. The key categories of the Docker images are:
-
-### ARIA Core
-* hysds-io-lw-tosca-AOI_create:release-20180306
-* hysds-io-lw-tosca-AOI_mega_rules:release-20170920
-* hysds-io-coverage-report:release-20180419
-* data extract release-20180327
-* wget script via product release-20180419
-* hysds-io-lw-tosca-AOI_mega_rules:release-20180306
-* hysds-io-lw-tosca-notify-by-email:release-20180419
-* purge datasets release 20180419
-* hysds-io-cron:release-20170928
-
-### ESA Sentinel
-* spyyderman sling OAuth release-20180129
-* hysds-io-scrape_apihub-opensearch:release-20180129
-* hysds-io-scrape_apihub-stub:release-20180129
-* hysds-io-s1_orbit_crawler:release-20171113
-* hysds-io-s1_orbit_ingest:release-20171113
-* hysds-io-sling_s1_aqc:release-20180129
-* hysds-io-sling_s1_aqc_list:release-20180129
-
-### L2 IFGs and L3 TS
+### Use sdscli tool to import the following job types Docker images:
 * hysds-io-sciflo-s1-ifg:release-20180327
 * hysds-io-sciflo-ifg-stitcher:release-20180327
 * hysds-io-sciflo-topsapp-ifg:release-20180327
+
+
+## Set up L2 Interferogram processing pipelines
+
+### Use sdscli tool to import the following job types Docker images:
 * hysds-io-time-series_stitched:release-20180327
 * hysds-io-s1-validate-ts:release-20180327
 * hysds-io-time-series:release-20180327
+* hysds-io-coverage-report:release-20180419
 
-### Urgent Response
+## Set up Urgent Response pipeline
+
+### Use sdscli tool to import the following job types Docker images:
 * hysds-io-sciflo-s1-slcp-mrpe:release-20180327
 * hysds-io-sciflo-s1-slcp:release-20180327
 * hysds-io-slcp2cod_network_selector:master
