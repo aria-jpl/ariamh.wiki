@@ -22,7 +22,6 @@ The ARIA Adaptation also includes instances of Docker images that support SAR pr
 * container-hysds-org_create_aoi:release-20180306
 * container-aria-hysds_ariamh:release-20180327
 * container-aria-hysds_s1_qc_ingest:release-20171113
-* container-aria-hysds_scihub_acquisition_scraper:release-20180129
 * container-aria-hysds_s1_qc_ingest:release-20171113
 
 ## Setup continuous scraping of Sentinel-1A/1B acquisition metadata from ESA
@@ -32,8 +31,7 @@ Acquisition scraper job gets dispatched to verdi compute nodes.
 Acquisition scraper jobs runs to query ESA for new S1AB acquisitions, generates an acquisition-S1-IW_SLC dataset to ingest into facetview/tosca.
 
 ### Use sdscli tool to import the following job type packages (Docker images):
-* hysds-io-sling_s1_aqc:release-20180129
-* hysds-io-sling_s1_aqc_list:release-20180129
+* container-aria-hysds_scihub_acquisition_scraper:release-20180129
 
 ## Setup querying and ingest of Sentinel-1A/1B IW_SLC datasets
 
