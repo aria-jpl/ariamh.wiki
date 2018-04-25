@@ -85,9 +85,9 @@ DEMs are used by ISCE in the interferogram processing and geolocation.
 * COD
 * LAR
 
-## Earthquake Notifications
+## Set up Earthquake Notifications and Triggers
 
-### PDL
+### USGS NEIC PDL
 
 The [Product Distribution Layer](https://usgs.github.io/pdl/) (PDL) is used to received a continuous feed of global earthquake events. A filter is first applied on [origin events](https://usgs.github.io/pdl/userguide/products/origin.html) to only react to Mw5.9 or greater. Then a displacement estimate is applied to estimate a bounding box of coverage. An urgent response AOI is then automatically created for the ARIA SDS to react to.
 
