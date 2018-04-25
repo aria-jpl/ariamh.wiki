@@ -48,7 +48,7 @@ Acquisition scraper jobs runs to query ESA for new S1AB acquisitions, generates 
 
 ### DEMs
 
-DEMs are used by ISCE in the interferogram processing and geolocation.
+DEMs are used by ISCE in the interferogram processing, geolocation and water masking.
 
 * SRTMv3 and NED1 (1 arc-second/30m)/NED13 (1/3 arc-second/10m) DEMs should be staged in the adaptation account's S3 bucket
 * SRTMv3 is available at http://e4ftl01.cr.usgs.gov/MEASURES/SRTMGL1.003/2000.02.11
@@ -56,6 +56,7 @@ DEMs are used by ISCE in the interferogram processing and geolocation.
   * Note that ISCE assumes the SRTM pixel convention thus you'd need to do a conversion of the NED DEMs before using them with ISCE
   * Check the ISCE forum for more information on using NED: http://earthdef.caltech.edu/boards/4/topics/483?r=530 
   * Check the USGS site for more information on NED pixel offsets: http://topochange.cr.usgs.gov/vertical.php
+* SRTMSWBD.003 DEMs are used for water masking in the interferogram stitcher and are available at https://lpdaac.usgs.gov/dataset_discovery/measures/measures_products_table/srtmswbd_v003.
 
 ## Set up L2 Interferogram processing pipelines
 
