@@ -19,10 +19,11 @@ This second step sets up the SAR domain fundamentals such as adding the ability 
 The ARIA Adaptation also includes instances of Docker images that support SAR processing domain functionality. The key categories of the Docker images are:
 
 ### Use sdscli tool to import the following job type packages (Docker images):
-* hysds-io-lw-tosca-AOI_create:release-20180306
-* hysds-io-lw-tosca-AOI_mega_rules:release-20180306
-* data extract release-20180327
-* spyyderman sling OAuth release-20180129
+* container-hysds-org_create_aoi:release-20180306
+* container-aria-hysds_ariamh:release-20180327
+* container-aria-hysds_s1_qc_ingest:release-20171113
+* container-aria-hysds_scihub_acquisition_scraper:release-20180129
+* container-aria-hysds_s1_qc_ingest:release-20171113
 
 ## Setup continuous scraping of Sentinel-1A/1B acquisition metadata from ESA
 
