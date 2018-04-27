@@ -6,7 +6,7 @@ For definitions of terminology used, please refer to our [terminology reference]
 This first step is setting the generic hybrid-cloud science data system (HySDS).
 - You should already have [provisioned a HySDS cluster](https://github.com/hysds/hysds-framework/wiki/Installation). Follow documentation from `Installation` through to `Hello Dataset` to verify that your HySDS cluster is functional and correctly configured.
 ### Use sdscli tool to import the following job type packages (Docker images):
-* container-hysds-org_lightweight-jobs:release-20170419
+* container-hysds-org_lightweight-jobs:release-20180419
 * container-hysds-org_spyddder-man:release-20180129
 
 ## Setup ARIA Core
