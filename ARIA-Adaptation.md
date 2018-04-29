@@ -61,7 +61,7 @@ URS_PASSWORD: my_urs_password
 ```
 sds update all -f
 ```
-### push out ARIA adaptation config and packages
+### push out ARIA adaptation configuration and repositories
 ```
 fab -f ~/.sds/cluster.py -R factotum,verdi update_aria_packages
 ```
