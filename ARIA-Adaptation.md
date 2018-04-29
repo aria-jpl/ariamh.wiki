@@ -19,11 +19,16 @@ This second step sets up the ARIA adaption and configuration.
 ```
 $ mv ~/.sds ~/.sds.bak
 ```
+### Export code bucket name and ensure it's correctly set
+```
+$ export CODE_BUCKET=$(grep ^CODE_BUCKET ~/.sds.orig/config | awk '{print $2}')
+$ echo $CODE_BUCKET
+```
 ### Download and unpack the templated sds configuration for ARIA adaptation 
 ```
 $ cd /data
 $ mkdir pkgs
-$ aws s3 cp s3://<code-bucket>/sds-config-aria.tbz2 .
+$ aws s3 cp s3://${CODE_BUCKET}/sds-config-aria.tbz2 .
 $ tar xvf sds-config-aria.tbz2
 $ mv sds-config-aria ~/.sds
 ```
