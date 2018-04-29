@@ -9,6 +9,16 @@ This first step is setting the generic hybrid-cloud science data system (HySDS).
 * container-hysds-org_lightweight-jobs:release-20180419
 * container-hysds-org_spyddder-man:release-20180129
 
+#### Upate `lightweight-jobs` and `spyddder-man` HySDS packages
+```
+$ cd /data
+$ mkdir pkgs
+$ aws s3 cp s3://<code-bucket>/container-hysds-org_lightweight-jobs:release-20180419.sdspkg.tar .
+$ sds pkg import container-hysds-org_lightweight-jobs:release-20180419.sdspkg.tar
+$ aws s3 cp s3://<code-bucket>/container-hysds-org_spyddder-man:release-20180129.sdspkg.tar .
+$ sds pkg import container-hysds-org_spyddder-man:release-20180129.sdspkg.tar
+```
+
 ## Setup ARIA Core
 
 This second step sets up the SAR domain fundamentals such as adding the ability to create areas of interests (AOIs).
