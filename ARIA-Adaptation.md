@@ -150,8 +150,36 @@ Validate job was submitted, ran, and ingests S1 acquisitions using the Resource 
 ### Use sdscli tool to update the following core HySDS packages (container images and job types):
 * container-aria-hysds_qquery:release-20171113
   * grq
+    * job-sling_acquisition:release-20171113
+    * job-qquery:release-20171113
+    * job-cron:release-20171113
+    * job-qquery_iterate:release-20171113
 * container-hysds-org_create_aoi:release-20180306
+  * grq
+    * job-lw-tosca-AOI_mega_rules:release-20180306
+    * job-lw-tosca-AOI_create:release-20180306
+    * job-lw-tosca-AOI_pdl_mega_rules:release-20180306
 * container-aria-hysds_ariamh:release-20180327
+  * grq
+    * job-s1-validate-ts:release-20180327
+    * job-reprocess-s1-ifg:release-20180327
+    * job-s1-validate-ifg:release-20180327
+    * job-sciflo-validated-stitcher:release-20180327
+    * job-sciflo-s1-ifg:release-20180327
+    * job-sciflo-topsapp-slcp:release-20180327
+    * job-audit-slcp:release-20180327
+    * job-ml-predictor:release-20180327
+    * job-ml-feature-extractor:release-20180327
+    * job-audit-ifg:release-20180327
+    * job-time-series_stitched:release-20180327
+    * job-s1-lar:release-20180327
+    * job-sciflo-s1-slcp:release-20180327
+    * job-sciflo-dense_offset:release-20180327
+    * job-sciflo-ifg-stitcher:release-20180327
+    * job-sciflo-s1-slcp-mrpe:release-20180327
+    * job-sciflo-topsapp-ifg:release-20180327
+    * job-spyddder-extract:release-20180327
+    * job-time-series:release-20180327
 
 #### Install scihub_acquisition_scraper HySDS package
 ```
@@ -167,8 +195,7 @@ sds pkg import container-aria-hysds_ariamh\:release-20180327.sdspkg.tar
 ```
 cont="container-aria-hysds_qquery:release-20171113"; curl -s -XPOST 'localhost:9200/job_specs/_search?pretty' -d "{\"query\": {\"term\": {\"container.raw\": \"${cont}\"}},\"fields\": []}" | grep _id | awk 'BEGIN{FS="\""}{print $4}'
 cont="container-hysds-org_create_aoi:release-20180306"; curl -s -XPOST 'localhost:9200/job_specs/_search?pretty' -d "{\"query\": {\"term\": {\"container.raw\": \"${cont}\"}},\"fields\": []}" | grep _id | awk 'BEGIN{FS="\""}{print $4}'
-cont="container-aria-hysds_ariamh:release-20180327"; curl -s -XPOST 'localhost:9200/job_specs/_search?pretty' -d "{\"query\": {\"term\": {\"container.raw\": \"${cont}\"}},\"fields\": []}" | grep _id | awk 'BEGIN{FS="\""}{print $4}'
-```
+cont="container-aria-hysds_ariamh:release-20180327"; curl -s -XPOST 'localhost:9200/job_specs/_search?pretty' -d "{\"query\": {\"term\": {\"container.raw\": \"${cont}\"}},\"fields\": [],\"size\":50}" | grep _id | awk 'BEGIN{FS="\""}{print $4}'```
 
 ## Stage Ancillary Data
 
