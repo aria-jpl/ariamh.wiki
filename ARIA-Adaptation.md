@@ -39,6 +39,7 @@ mv sds-config-aria ~/.sds
 ### Restore your cluster configuration
 ```
 cp ~/.sds.bak/config ~/.sds/
+chmod 600 ~/.sds/config
 ```
 ### Copy ARIA adaptation repositories
 ```
