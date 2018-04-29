@@ -36,15 +36,6 @@ $ mv sds-config-aria ~/.sds
 ```
 cp ~/.sds.bak/config ~/.sds/
 ```
-
-
-This second step sets up the SAR domain fundamentals such as adding the ability to create areas of interests (AOIs).
-
-
-
-The ARIA Adaptation also includes instances of Docker images that support SAR processing domain functionality. The key categories of the Docker images are:
-
-
 ### Use sdscli tool to import the following HySDS packages (container images and job types):
 * container-hysds-org_lightweight-jobs:release-20180419
   * mozart
@@ -60,14 +51,32 @@ The ARIA Adaptation also includes instances of Docker images that support SAR pr
     * job-lw-tosca-wget:release-20180419
     * job-lw-tosca-notify-by-email:release-20180419
 * container-hysds-org_spyddder-man:release-20180129
+  * grq
+    * job-sling-oauth:release-20180129
+    * job-sling:release-20180129
 
-#### Upate `lightweight-jobs` and `spyddder-man` HySDS packages
+#### Update `lightweight-jobs` and `spyddder-man` HySDS core packages
 ```
-$ aws s3 cp s3://<code-bucket>/container-hysds-org_lightweight-jobs:release-20180419.sdspkg.tar .
+$ aws s3 cp s3://${CODE_BUCKET}/container-hysds-org_lightweight-jobs:release-20180419.sdspkg.tar .
 $ sds pkg import container-hysds-org_lightweight-jobs:release-20180419.sdspkg.tar
-$ aws s3 cp s3://<code-bucket>/container-hysds-org_spyddder-man:release-20180129.sdspkg.tar .
+$ aws s3 cp s3://${CODE_BUCKET}/container-hysds-org_spyddder-man:release-20180129.sdspkg.tar .
 $ sds pkg import container-hysds-org_spyddder-man:release-20180129.sdspkg.tar
 ```
+
+#### Verify job types were installed
+```
+$ cont="container-hysds-org_lightweight-jobs:release-20180419"; curl -s -XPOST 'localhost:9200/job_specs/_search?pretty' -d "{\"query\": {\"term\": {\"container.raw\": \"${cont}\"}},\"fields\": []}" | grep _id | awk 'BEGIN{FS="\""}{print $4}'
+$ cont="container-hysds-org_spyddder-man:release-20180129"; curl -s -XPOST 'localhost:9200/job_specs/_search?pretty' -d "{\"query\": {\"term\": {\"container.raw\": \"${cont}\"}},\"fields\": []}" | grep _id | awk 'BEGIN{FS="\""}{print $4}'
+```
+
+
+This second step sets up the SAR domain fundamentals such as adding the ability to create areas of interests (AOIs).
+
+
+
+The ARIA Adaptation also includes instances of Docker images that support SAR processing domain functionality. The key categories of the Docker images are:
+
+
 
 ## Setup continuous scraping of Sentinel-1A/1B acquisition metadata from ESA
 
