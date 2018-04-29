@@ -15,13 +15,13 @@ This first step is setting the generic hybrid-cloud science data system (HySDS).
 
 This second step sets up the ARIA adaption and configuration.
 
-### Login as the ops user and backup your sds configuration directory `.sds` on `mozart`
-```
-mv ~/.sds ~/.sds.bak
-```
 ### Log into `mozart` as the ops user and stop the cluster
 ```
 sds stop all -f
+```
+### Backup your sds configuration directory `.sds` on `mozart`
+```
+mv ~/.sds ~/.sds.bak
 ```
 ### Export code bucket name and ensure it's correctly set
 ```
