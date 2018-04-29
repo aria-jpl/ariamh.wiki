@@ -19,6 +19,10 @@ This second step sets up the ARIA adaption and configuration.
 ```
 mv ~/.sds ~/.sds.bak
 ```
+### Log into `mozart` as the ops user and stop the cluster
+```
+sds stop all -f
+```
 ### Export code bucket name and ensure it's correctly set
 ```
 export CODE_BUCKET=$(grep ^CODE_BUCKET ~/.sds.bak/config | awk '{print $2}')
@@ -40,7 +44,30 @@ cp ~/.sds.bak/config ~/.sds/
 ```
 cp -r ~/.sds/repos/* ~/mozart/ops/
 ```
-
+### Add configuration for SciHub and URS credentials
+```
+vi ~/.sds/config
+```
+and add the following lines below the `VENUE` parameter (replaced with your credential info)
+```
+# scihub and vertex accounts
+SCIHUB_USER: my_scihub_user
+SCIHUB_PASSWORD: my_scihub_password
+URS_USER: my_urs_user
+URS_PASSWORD: my_urs_password
+```
+### Update cluster
+```
+sds update all -f
+```
+### push out ARIA adaptation config and packages
+```
+fab -f ~/.sds/cluster.py -R factotum,verdi update_aria_packages
+```
+### Reset or start cluster
+```
+sds reset all -f
+```
 ### Use sdscli tool to update the following core HySDS packages (container images and job types):
 * container-hysds-org_lightweight-jobs:release-20180419
   * mozart
