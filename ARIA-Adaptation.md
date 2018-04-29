@@ -10,27 +10,59 @@ For definitions of terminology used, please refer to our [terminology reference]
 
 This first step is setting the generic hybrid-cloud science data system (HySDS).
 - You should already have [provisioned a HySDS cluster](https://github.com/hysds/hysds-framework/wiki/Installation). Follow documentation from `Installation` through to `Hello Dataset` to verify that your HySDS cluster is functional and correctly configured.
-### Use sdscli tool to import the following job type packages (Docker images):
-* container-hysds-org_lightweight-jobs:release-20180419
-* container-hysds-org_spyddder-man:release-20180129
 
-#### Upate `lightweight-jobs` and `spyddder-man` HySDS packages
+## Setup ARIA Core
+
+This second step sets up the ARIA adaption and configuration.
+
+### Backup your sds configuration directory `.sds` on `mozart`
+```
+$ mv ~/.sds ~/.sds.bak
+```
+### Download and unpack the templated sds configuration for ARIA adaptation 
 ```
 $ cd /data
 $ mkdir pkgs
-$ aws s3 cp s3://<code-bucket>/container-hysds-org_lightweight-jobs:release-20180419.sdspkg.tar .
-$ sds pkg import container-hysds-org_lightweight-jobs:release-20180419.sdspkg.tar
-$ aws s3 cp s3://<code-bucket>/container-hysds-org_spyddder-man:release-20180129.sdspkg.tar .
-$ sds pkg import container-hysds-org_spyddder-man:release-20180129.sdspkg.tar
+$ aws s3 cp s3://<code-bucket>/sds-config-aria.tbz2 .
+$ tar xvf sds-config-aria.tbz2
+$ mv sds-config-aria ~/.sds
+```
+### Restore your cluster configuration
+```
+cp ~/.sds.bak/config ~/.sds/
 ```
 
-## Setup ARIA Core
 
 This second step sets up the SAR domain fundamentals such as adding the ability to create areas of interests (AOIs).
 
 
 
 The ARIA Adaptation also includes instances of Docker images that support SAR processing domain functionality. The key categories of the Docker images are:
+
+
+### Use sdscli tool to import the following HySDS packages (container images and job types):
+* container-hysds-org_lightweight-jobs:release-20180419
+  * mozart
+    * job-lw-mozart-retry:release-20180419
+    * job-lw-mozart-notify-by-email:release-20180419
+    * job-lw-mozart-revoke:release-20180419
+    * job-lw-mozart-purge:release-20180419
+  * grq
+    * job-lw-tosca-wget-product:release-20180419
+    * job-lightweight-echo:release-20180419
+    * job-lw-tosca-wget-email:release-20180419
+    * job-lw-tosca-aws_get:release-20180419
+    * job-lw-tosca-wget:release-20180419
+    * job-lw-tosca-notify-by-email:release-20180419
+* container-hysds-org_spyddder-man:release-20180129
+
+#### Upate `lightweight-jobs` and `spyddder-man` HySDS packages
+```
+$ aws s3 cp s3://<code-bucket>/container-hysds-org_lightweight-jobs:release-20180419.sdspkg.tar .
+$ sds pkg import container-hysds-org_lightweight-jobs:release-20180419.sdspkg.tar
+$ aws s3 cp s3://<code-bucket>/container-hysds-org_spyddder-man:release-20180129.sdspkg.tar .
+$ sds pkg import container-hysds-org_spyddder-man:release-20180129.sdspkg.tar
+```
 
 ## Setup continuous scraping of Sentinel-1A/1B acquisition metadata from ESA
 
