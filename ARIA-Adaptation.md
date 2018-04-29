@@ -108,9 +108,6 @@ Cron runs periodically to submit acquisition scraper from ESA.
 Acquisition scraper job gets dispatched to verdi compute nodes.
 Acquisition scraper jobs runs to query ESA for new S1AB acquisitions, generates an acquisition-S1-IW_SLC dataset to ingest into facetview/tosca.
 
-### Use sdscli tool to import the following job type packages (Docker images):
-* container-aria-hysds_scihub_acquisition_scraper:release-20180129
-
 ### Use sdscli tool to update the following core HySDS packages (container images and job types):
 * container-aria-hysds_scihub_acquisition_scraper:release-20180129
   * grq
@@ -138,7 +135,7 @@ source ~/verdi/bin/activate
 ```
 Validate job was submitted, ran, and ingests S1 acquisitions using the Resource Management interface (`figaro`) and Dataset FacetView (`tosca`).
 
-### Add crontab entry for operational scraping of S1 acquisitions on `factotum`
+### Add crontab entry for operational scraping of S1 acquisitions on `factotum` (replace FACTOTUM_PVT_IP for your cluster)
 ```
 ################################
 # scrapers
@@ -150,18 +147,28 @@ Validate job was submitted, ran, and ingests S1 acquisitions using the Resource 
 
 ## Setup querying and ingest of Sentinel-1A/1B IW_SLC datasets
 
-### Use sdscli tool to import the following job type packages (Docker images):
-* container-hysds-org_create_aoi:release-20180306
+### Use sdscli tool to update the following core HySDS packages (container images and job types):
 * container-aria-hysds_qquery:release-20171113
+  * grq
+* container-hysds-org_create_aoi:release-20180306
+* container-aria-hysds_ariamh:release-20180327
 
+#### Install scihub_acquisition_scraper HySDS package
+```
+aws s3 cp s3://${CODE_BUCKET}/container-aria-hysds_qquery:release-20171113.sdspkg.tar .
+sds pkg import container-aria-hysds_qquery\:release-20171113.sdspkg.tar
+aws s3 cp s3://${CODE_BUCKET}/container-hysds-org_create_aoi:release-20180306.sdspkg.tar .
+sds pkg import container-hysds-org_create_aoi\:release-20180306.sdspkg.tar
+aws s3 cp s3://${CODE_BUCKET}/container-aria-hysds_ariamh:release-20180327.sdspkg.tar .
+sds pkg import container-aria-hysds_ariamh\:release-20180327.sdspkg.tar
+```
 
-* hysds-io-cron:release-20170928 #enumerator behind qquery
-* hysds-io-scrape_apihub-opensearch:release-20180129
-* hysds-io-scrape_apihub-stub:release-20180129
-* hysds-io-s1_orbit_crawler:release-20171113
-* hysds-io-s1_orbit_ingest:release-20171113
-* sling: downloads IW_SLC and stages into S3 incoming bucket
-* qquery: to query SAR data source providers for IW_SLCs
+#### Verify job types were installed
+```
+cont="container-aria-hysds_qquery:release-20171113"; curl -s -XPOST 'localhost:9200/job_specs/_search?pretty' -d "{\"query\": {\"term\": {\"container.raw\": \"${cont}\"}},\"fields\": []}" | grep _id | awk 'BEGIN{FS="\""}{print $4}'
+cont="container-hysds-org_create_aoi:release-20180306"; curl -s -XPOST 'localhost:9200/job_specs/_search?pretty' -d "{\"query\": {\"term\": {\"container.raw\": \"${cont}\"}},\"fields\": []}" | grep _id | awk 'BEGIN{FS="\""}{print $4}'
+cont="container-aria-hysds_ariamh:release-20180327"; curl -s -XPOST 'localhost:9200/job_specs/_search?pretty' -d "{\"query\": {\"term\": {\"container.raw\": \"${cont}\"}},\"fields\": []}" | grep _id | awk 'BEGIN{FS="\""}{print $4}'
+```
 
 ## Stage Ancillary Data
 
