@@ -1,6 +1,11 @@
 # Adapting a HySDS Cluster for ARIA
 For definitions of terminology used, please refer to our [terminology reference](https://github.com/hysds/hysds-framework/wiki/Docs#general-hysds-terminology).
 
+## Prerequisites
+
+- Sign up for an account on the [Copernicus Open Access Hub](https://scihub.copernicus.eu/dhus/#/self-registration). The ARIA adaptation requires access to the API Hub provided by Copernicus to query for Sentinel-1 data availability and to download data using the OData API. Information on registration can be found in their [user guide](https://scihub.copernicus.eu/userguide/1SelfRegistration). Note that once you've created your account, it may take about a week to enable access to the [API Hub](https://scihub.copernicus.eu/twiki/do/view/SciHubWebPortal/APIHubDescription). The credentials you create will be used by your ARIA HySDS cluster so don't register as a normal user with your normal email address. Each account is throttled to 2 concurrent downloads so sharing these credentials with users or another cluster will result in [failed queries and downloads from the API](https://scihub.copernicus.eu/userguide/5APIsAndBatchScripting#Download).
+- Sign up for an account on ASF's [Vertex](https://vertex.daac.asf.alaska.edu/#). The ARIA adaptation requires access to ASF's APIs for query and download of Sentinel-1 data. Information on registration can be found at their [Get Started](https://www.asf.alaska.edu/get-data/get-started/) page. You will be required to create an Earthdata Login account to access Vertex. As with your Copernicus account, the credentials you create will be used by your ARIA HySDS cluster so don't register as a normal user with your normal email address.
+
 ## Setup HySDS Core
 
 This first step is setting the generic hybrid-cloud science data system (HySDS).
@@ -23,12 +28,9 @@ $ sds pkg import container-hysds-org_spyddder-man:release-20180129.sdspkg.tar
 
 This second step sets up the SAR domain fundamentals such as adding the ability to create areas of interests (AOIs).
 
-- Sign up for an account on the [Copernicus Open Access Hub](https://scihub.copernicus.eu/dhus/#/self-registration). The ARIA adaptation requires access to the API Hub provided by Copernicus to query for Sentinel-1 data availability and to download data using the OData API. Information on registration can be found in their [user guide](https://scihub.copernicus.eu/userguide/1SelfRegistration). Note that once you've created your account, it may take about a week to enable access to the [API Hub](https://scihub.copernicus.eu/twiki/do/view/SciHubWebPortal/APIHubDescription). The credentials you create will be used by your ARIA HySDS cluster so don't register as a normal user with your normal email address. Each account is throttled to 2 concurrent downloads so sharing these credentials with users or another cluster will result in [failed queries and downloads from the API](https://scihub.copernicus.eu/userguide/5APIsAndBatchScripting#Download).
-- Sign up for an account on ASF's [Vertex](https://vertex.daac.asf.alaska.edu/#). The ARIA adaptation requires access to ASF's APIs for query and download of Sentinel-1 data. Information on registration can be found at their [Get Started](https://www.asf.alaska.edu/get-data/get-started/) page. You will be required to create an Earthdata Login account to access Vertex. As with your Copernicus account, the credentials you create will be used by your ARIA HySDS cluster so don't register as a normal user with your normal email address.
+
 
 The ARIA Adaptation also includes instances of Docker images that support SAR processing domain functionality. The key categories of the Docker images are:
-
-### Use sdscli tool to import the following job type packages (Docker images):
 
 ## Setup continuous scraping of Sentinel-1A/1B acquisition metadata from ESA
 
