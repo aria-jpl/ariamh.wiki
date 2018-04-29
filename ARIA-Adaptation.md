@@ -130,13 +130,23 @@ sds pkg import container-aria-hysds_scihub_acquisition_scraper\:release-20180129
 cont="container-aria-hysds_scihub_acquisition_scraper:release-20180129"; curl -s -XPOST 'localhost:9200/job_specs/_search?pretty' -d "{\"query\": {\"term\": {\"container.raw\": \"${cont}\"}},\"fields\": []}" | grep _id | awk 'BEGIN{FS="\""}{print $4}'
 ```
 
-#### Log into `factotum` and manually run submit job for SciHub scraping (replace `FACTOTUM_PVT_IP` and `GRQ_PVT_IP` for your cluster)
+### Log into `factotum` and manually run submit job for SciHub scraping (replace `FACTOTUM_PVT_IP` and `GRQ_PVT_IP` for your cluster)
 ```
 ssh -i ~/.ssh/<pem_file> ops@<FACTOTUM_PVT_IP>
 source ~/verdi/bin/activate
 ~/verdi/ops/scihub_acquisition_scraper/cron.py --tag=release-20180129 opensearch http://<GRQ_PVT_IP>:9200/grq_v1.1_acquisition-s1-iw_slc/acquisition-S1-IW_SLC
 ```
 Validate job was submitted, ran, and ingests S1 acquisitions using the Resource Management interface (`figaro`) and Dataset FacetView (`tosca`).
+
+### Add crontab entry for operational scraping of S1 acquisitions on `factotum`
+```
+################################
+# scrapers
+################################
+# cron job submitter for scrape_apihub jobs for acquisition ingest
+# opensearch API provides SLC scenes 3 hours behind UTC
+0,20,40 * * * * /home/ops/verdi/bin/python /home/ops/verdi/ops/scihub_acquisition_scraper/cron.py --tag=release-20180129 opensearch http://<GRQ_PVT_IP>:9200/grq_v1.1_acquisition-s1-iw_slc/acquisition-S1-IW_SLC > /home/ops/verdi/log/cron-scrape_apihub_opensearch.log 2>&1
+```
 
 ## Setup querying and ingest of Sentinel-1A/1B IW_SLC datasets
 
