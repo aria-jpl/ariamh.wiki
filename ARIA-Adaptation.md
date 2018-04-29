@@ -136,8 +136,7 @@ ssh -i ~/.ssh/<pem_file> ops@<FACTOTUM_PVT_IP>
 source ~/verdi/bin/activate
 ~/verdi/ops/scihub_acquisition_scraper/cron.py --tag=release-20180129 opensearch http://<GRQ_PVT_IP>:9200/grq_v1.1_acquisition-s1-iw_slc/acquisition-S1-IW_SLC
 ```
-
-#### Validate job was submitted, ran, and ingests S1 acquisitions using the Resource Management interface (`figaro`) and Dataset FacetView (`tosca`).
+Validate job was submitted, ran, and ingests S1 acquisitions using the Resource Management interface (`figaro`) and Dataset FacetView (`tosca`).
 
 ## Setup querying and ingest of Sentinel-1A/1B IW_SLC datasets
 
