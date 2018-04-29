@@ -41,7 +41,7 @@ $ cp ~/.sds.bak/config ~/.sds/
 $ cp -r ~/.sds/repos/* ~/mozart/ops/
 ```
 
-### Use sdscli tool to import the following HySDS packages (container images and job types):
+### Use sdscli tool to update the following core HySDS packages (container images and job types):
 * container-hysds-org_lightweight-jobs:release-20180419
   * mozart
     * job-lw-mozart-retry:release-20180419
@@ -74,15 +74,6 @@ $ cont="container-hysds-org_lightweight-jobs:release-20180419"; curl -s -XPOST '
 $ cont="container-hysds-org_spyddder-man:release-20180129"; curl -s -XPOST 'localhost:9200/job_specs/_search?pretty' -d "{\"query\": {\"term\": {\"container.raw\": \"${cont}\"}},\"fields\": []}" | grep _id | awk 'BEGIN{FS="\""}{print $4}'
 ```
 
-
-This second step sets up the SAR domain fundamentals such as adding the ability to create areas of interests (AOIs).
-
-
-
-The ARIA Adaptation also includes instances of Docker images that support SAR processing domain functionality. The key categories of the Docker images are:
-
-
-
 ## Setup continuous scraping of Sentinel-1A/1B acquisition metadata from ESA
 
 Cron runs periodically to submit acquisition scraper from ESA.
@@ -91,6 +82,23 @@ Acquisition scraper jobs runs to query ESA for new S1AB acquisitions, generates 
 
 ### Use sdscli tool to import the following job type packages (Docker images):
 * container-aria-hysds_scihub_acquisition_scraper:release-20180129
+
+### Use sdscli tool to update the following core HySDS packages (container images and job types):
+* container-aria-hysds_scihub_acquisition_scraper:release-20180129
+  * grq
+    * job-sling-oauth:release-20180129
+    * job-sling:release-20180129
+
+#### Install scihub_acquisition_scraper HySDS package
+```
+$ aws s3 cp s3://${CODE_BUCKET}/container-aria-hysds_scihub_acquisition_scraper:release-20180129.sdspkg.tar .
+$ sds pkg import container-aria-hysds_scihub_acquisition_scraper:release-20180129
+```
+
+#### Verify job types were installed
+```
+$ cont="container-aria-hysds_scihub_acquisition_scraper:release-20180129"; curl -s -XPOST 'localhost:9200/job_specs/_search?pretty' -d "{\"query\": {\"term\": {\"container.raw\": \"${cont}\"}},\"fields\": []}" | grep _id | awk 'BEGIN{FS="\""}{print $4}'
+```
 
 ## Setup querying and ingest of Sentinel-1A/1B IW_SLC datasets
 
