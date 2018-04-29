@@ -15,30 +15,30 @@ This first step is setting the generic hybrid-cloud science data system (HySDS).
 
 This second step sets up the ARIA adaption and configuration.
 
-### Backup your sds configuration directory `.sds` on `mozart`
+### Login as the ops user and backup your sds configuration directory `.sds` on `mozart`
 ```
-$ mv ~/.sds ~/.sds.bak
+mv ~/.sds ~/.sds.bak
 ```
 ### Export code bucket name and ensure it's correctly set
 ```
-$ export CODE_BUCKET=$(grep ^CODE_BUCKET ~/.sds.bak/config | awk '{print $2}')
-$ echo $CODE_BUCKET
+export CODE_BUCKET=$(grep ^CODE_BUCKET ~/.sds.bak/config | awk '{print $2}')
+echo $CODE_BUCKET
 ```
 ### Download and unpack the templated sds configuration for ARIA adaptation 
 ```
-$ cd /data
-$ mkdir pkgs
-$ aws s3 cp s3://${CODE_BUCKET}/sds-config-aria.tbz2 .
-$ tar xvf sds-config-aria.tbz2
-$ mv sds-config-aria ~/.sds
+cd /data
+mkdir pkgs
+aws s3 cp s3://${CODE_BUCKET}/sds-config-aria.tbz2 .
+tar xvf sds-config-aria.tbz2
+mv sds-config-aria ~/.sds
 ```
 ### Restore your cluster configuration
 ```
-$ cp ~/.sds.bak/config ~/.sds/
+cp ~/.sds.bak/config ~/.sds/
 ```
 ### Copy ARIA adaptation repositories
 ```
-$ cp -r ~/.sds/repos/* ~/mozart/ops/
+cp -r ~/.sds/repos/* ~/mozart/ops/
 ```
 
 ### Use sdscli tool to update the following core HySDS packages (container images and job types):
@@ -62,16 +62,16 @@ $ cp -r ~/.sds/repos/* ~/mozart/ops/
 
 #### Update `lightweight-jobs` and `spyddder-man` HySDS core packages
 ```
-$ aws s3 cp s3://${CODE_BUCKET}/container-hysds-org_lightweight-jobs:release-20180419.sdspkg.tar .
-$ sds pkg import container-hysds-org_lightweight-jobs:release-20180419.sdspkg.tar
-$ aws s3 cp s3://${CODE_BUCKET}/container-hysds-org_spyddder-man:release-20180129.sdspkg.tar .
-$ sds pkg import container-hysds-org_spyddder-man:release-20180129.sdspkg.tar
+aws s3 cp s3://${CODE_BUCKET}/container-hysds-org_lightweight-jobs:release-20180419.sdspkg.tar .
+sds pkg import container-hysds-org_lightweight-jobs\:release-20180419.sdspkg.tar
+aws s3 cp s3://${CODE_BUCKET}/container-hysds-org_spyddder-man:release-20180129.sdspkg.tar .
+sds pkg import container-hysds-org_spyddder-man\:release-20180129.sdspkg.tar
 ```
 
 #### Verify job types were installed
 ```
-$ cont="container-hysds-org_lightweight-jobs:release-20180419"; curl -s -XPOST 'localhost:9200/job_specs/_search?pretty' -d "{\"query\": {\"term\": {\"container.raw\": \"${cont}\"}},\"fields\": []}" | grep _id | awk 'BEGIN{FS="\""}{print $4}'
-$ cont="container-hysds-org_spyddder-man:release-20180129"; curl -s -XPOST 'localhost:9200/job_specs/_search?pretty' -d "{\"query\": {\"term\": {\"container.raw\": \"${cont}\"}},\"fields\": []}" | grep _id | awk 'BEGIN{FS="\""}{print $4}'
+cont="container-hysds-org_lightweight-jobs:release-20180419"; curl -s -XPOST 'localhost:9200/job_specs/_search?pretty' -d "{\"query\": {\"term\": {\"container.raw\": \"${cont}\"}},\"fields\": []}" | grep _id | awk 'BEGIN{FS="\""}{print $4}'
+cont="container-hysds-org_spyddder-man:release-20180129"; curl -s -XPOST 'localhost:9200/job_specs/_search?pretty' -d "{\"query\": {\"term\": {\"container.raw\": \"${cont}\"}},\"fields\": []}" | grep _id | awk 'BEGIN{FS="\""}{print $4}'
 ```
 
 ## Setup continuous scraping of Sentinel-1A/1B acquisition metadata from ESA
@@ -86,18 +86,20 @@ Acquisition scraper jobs runs to query ESA for new S1AB acquisitions, generates 
 ### Use sdscli tool to update the following core HySDS packages (container images and job types):
 * container-aria-hysds_scihub_acquisition_scraper:release-20180129
   * grq
-    * job-sling-oauth:release-20180129
-    * job-sling:release-20180129
+    * job-scrape_apihub-opensearch:release-20180129
+    * job-sling_s1_aqc:release-20180129
+    * job-sling_s1_aqc_list:release-20180129
+    * job-scrape_apihub-stub:release-20180129
 
 #### Install scihub_acquisition_scraper HySDS package
 ```
-$ aws s3 cp s3://${CODE_BUCKET}/container-aria-hysds_scihub_acquisition_scraper:release-20180129.sdspkg.tar .
-$ sds pkg import container-aria-hysds_scihub_acquisition_scraper:release-20180129
+aws s3 cp s3://${CODE_BUCKET}/container-aria-hysds_scihub_acquisition_scraper:release-20180129.sdspkg.tar .
+sds pkg import container-aria-hysds_scihub_acquisition_scraper\:release-20180129.sdspkg.tar
 ```
 
 #### Verify job types were installed
 ```
-$ cont="container-aria-hysds_scihub_acquisition_scraper:release-20180129"; curl -s -XPOST 'localhost:9200/job_specs/_search?pretty' -d "{\"query\": {\"term\": {\"container.raw\": \"${cont}\"}},\"fields\": []}" | grep _id | awk 'BEGIN{FS="\""}{print $4}'
+cont="container-aria-hysds_scihub_acquisition_scraper:release-20180129"; curl -s -XPOST 'localhost:9200/job_specs/_search?pretty' -d "{\"query\": {\"term\": {\"container.raw\": \"${cont}\"}},\"fields\": []}" | grep _id | awk 'BEGIN{FS="\""}{print $4}'
 ```
 
 ## Setup querying and ingest of Sentinel-1A/1B IW_SLC datasets
