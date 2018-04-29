@@ -21,7 +21,7 @@ $ mv ~/.sds ~/.sds.bak
 ```
 ### Export code bucket name and ensure it's correctly set
 ```
-$ export CODE_BUCKET=$(grep ^CODE_BUCKET ~/.sds.orig/config | awk '{print $2}')
+$ export CODE_BUCKET=$(grep ^CODE_BUCKET ~/.sds.bak/config | awk '{print $2}')
 $ echo $CODE_BUCKET
 ```
 ### Download and unpack the templated sds configuration for ARIA adaptation 
@@ -34,8 +34,13 @@ $ mv sds-config-aria ~/.sds
 ```
 ### Restore your cluster configuration
 ```
-cp ~/.sds.bak/config ~/.sds/
+$ cp ~/.sds.bak/config ~/.sds/
 ```
+### Copy ARIA adaptation repositories
+```
+$ cp -r ~/.sds/repos/* ~/mozart/ops/
+```
+
 ### Use sdscli tool to import the following HySDS packages (container images and job types):
 * container-hysds-org_lightweight-jobs:release-20180419
   * mozart
