@@ -19,9 +19,6 @@ This second step sets up the SAR domain fundamentals such as adding the ability 
 The ARIA Adaptation also includes instances of Docker images that support SAR processing domain functionality. The key categories of the Docker images are:
 
 ### Use sdscli tool to import the following job type packages (Docker images):
-* container-hysds-org_create_aoi:release-20180306
-* container-aria-hysds_ariamh:release-20180327
-* container-aria-hysds_s1_qc_ingest:release-20171113
 
 ## Setup continuous scraping of Sentinel-1A/1B acquisition metadata from ESA
 
@@ -35,7 +32,9 @@ Acquisition scraper jobs runs to query ESA for new S1AB acquisitions, generates 
 ## Setup querying and ingest of Sentinel-1A/1B IW_SLC datasets
 
 ### Use sdscli tool to import the following job type packages (Docker images):
+* container-hysds-org_create_aoi:release-20180306
 * container-aria-hysds_qquery:release-20171113
+
 
 * hysds-io-cron:release-20170928 #enumerator behind qquery
 * hysds-io-scrape_apihub-opensearch:release-20180129
@@ -62,6 +61,8 @@ DEMs are used by ISCE in the interferogram processing, geolocation and water mas
 ## Set up L2 Interferogram processing pipelines
 
 ### Use sdscli tool to import the following job type packages (Docker images):
+* container-aria-hysds_ariamh:release-20180327
+* container-aria-hysds_s1_qc_ingest:release-20171113
 * hysds-io-sciflo-s1-ifg:release-20180327
 * hysds-io-sciflo-ifg-stitcher:release-20180327
 * hysds-io-sciflo-topsapp-ifg:release-20180327
