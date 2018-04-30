@@ -72,7 +72,7 @@ sds reset all -f
 ### In AWS console, open up https/443 port for web UIs
 
 ### Can now test accessing the Web UIs
-https://<ip of mozart>/figaro
+https://ip_mozart/figaro
 
 ### Use sdscli tool to update the following core HySDS packages (container images and job types):
 * container-hysds-org_lightweight-jobs:release-20180419
