@@ -227,7 +227,7 @@ cont="container-hysds-org_create_aoi:release-20180306"; curl -s -XPOST 'localhos
 cont="container-aria-hysds_ariamh:release-20180327"; curl -s -XPOST 'localhost:9200/job_specs/_search?pretty' -d "{\"query\": {\"term\": {\"container.raw\": \"${cont}\"}},\"fields\": [],\"size\":50}" | grep _id | awk 'BEGIN{FS="\""}{print $4}'
 ```
 
-### Create an AOI and submit job for `qquery`.
+### Create an AOI and submit job for `qquery` and slinging of SLCs
 1. Navigate to http://geojson.io and draw a polygon around an AOI (area of interest).
 Bug note with http://geojson.io. Do not wrap around as the geojson may be 400+ longitude! 
 1. Copy the GeoJSON polygon string from the text window (the contents of the "geometry" parameter).
