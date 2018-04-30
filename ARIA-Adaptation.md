@@ -71,6 +71,12 @@ sds reset all -f
 ```
 ### In AWS console, open up https/443 port for web UIs
 
+### Update user/passwd for mozart/figaro
+```
+vi ~/.sds/config # Include hash of password
+sds update all -f
+````
+
 ### Can now test accessing the Web UIs
 https://ip_mozart/figaro
 
