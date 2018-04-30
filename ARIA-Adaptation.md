@@ -146,7 +146,25 @@ source ~/verdi/bin/activate
 ```
 Validate job was submitted, ran, and ingests S1 acquisitions using the Resource Management interface (`figaro`) and Dataset FacetView (`tosca`).
 
-### Add crontab entry for operational scraping of S1 acquisitions on `factotum` (replace FACTOTUM_PVT_IP for your cluster)
+Can then click on the Work Dir to see the live WebDAV view of the job
+Each acquisition dataset gets published back into faceted search
+
+### Update s3 bucket with static website hosting enabled
+
+### Setup CSS index-style of s3 bucket
+
+Only for older versions, need to update sdscli command line tool
+````
+rm ~/mozart/ops/sdscli/  (soft link)
+git clone https://github.com/sdskit/sdscli
+pip install -e .
+````
+Then update the CSS for the s3 bucket
+```
+sds cloud storage ship_style
+```
+
+### Setup crontab to submit scraper jobs periodically. Add crontab entry for operational scraping of S1 acquisitions on `factotum` (replace FACTOTUM_PVT_IP for your cluster)
 ```
 ################################
 # scrapers
