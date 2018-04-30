@@ -229,11 +229,15 @@ cont="container-aria-hysds_ariamh:release-20180327"; curl -s -XPOST 'localhost:9
 
 ### Create an AOI and submit job for `qquery`.
 1. Navigate to http://geojson.io and draw a polygon around an AOI (area of interest).
+Bug note with http://geojson.io. Do not wrap around as the geojson may be 400+ longitude! 
 1. Copy the GeoJSON polygon string from the text window (the contents of the "geometry" parameter).
 1. Navigate to FacetView (`tosca`) and click on "On-Demand".
 1. Select the "Add AOI" action and enter a tag for the job. Ensure "queue" is "factotum-create_aoi-queue".
 1. Fill out the parameters accordingly and paste the copied GeoJSON polygon string into the "coordinates" parameter.
 1. Click on "OK" to submit job.
+1. On mozart, you can see the new create_AOI job-started
+1. Can also check the jobs raw from celery queues
+Filter on regex “^(?!celery)”
 1. When job is completed, you should see your new AOI in FacetView.
 1. Log into `factotum` and manually run submit job for qquery on the ASF endpoint (replace `FACTOTUM_PVT_IP` and `GRQ_PVT_IP` for your cluster)
    ```
@@ -247,8 +251,7 @@ cont="container-aria-hysds_ariamh:release-20180327"; curl -s -XPOST 'localhost:9
    ~/verdi/ops/qquery/qquery/cron.py --tag=release-20171113 --sling_tag=release-20180129 scihub
    ```
    Validate job was submitted and ran using the Resource Management interface (`figaro`) and Dataset FacetView (`tosca`). After the qquery job completes, you should see sling jobs downloading the SLC granules that qquery found on SciHub.
-
-### Add crontab entry for operational qquery and sling of S1 SLCs on `factotum`
+1. Add crontab entry for operational qquery and sling of S1 SLCs on `factotum`
 ```
 ################################
 # qquery
