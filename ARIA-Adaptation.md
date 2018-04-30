@@ -219,6 +219,17 @@ cont="container-aria-hysds_ariamh:release-20180327"; curl -s -XPOST 'localhost:9
    ```
    Validate job was submitted and ran using the Resource Management interface (`figaro`) and Dataset FacetView (`tosca`). After the qquery job completes, you should see sling jobs downloading the SLC granules that qquery found on SciHub.
 
+### Add crontab entry for operational qquery and sling of S1 SLCs on `factotum`
+```
+################################
+# qquery
+################################
+15 * * * * /home/ops/verdi/bin/python /home/ops/verdi/ops/qquery/qquery/cron.py --tag=release-20171113 --slin
+g_tag=release-20180129 scihub > /home/ops/verdi/log/qquery-cron-scihub.log 2>&1
+
+30 * * * * /home/ops/verdi/bin/python /home/ops/verdi/ops/qquery/qquery/cron.py --tag=release-20171113 --slin
+g_tag=release-20180129 asf > /home/ops/verdi/log/qquery-cron-asf.log 2>&1
+```
 
 ## Stage Ancillary Data
 
