@@ -66,6 +66,10 @@ sds update all -f
 ```
 fab -f ~/.sds/cluster.py -R factotum,verdi update_aria_packages
 ```
+### ship out code configuration bundles for Autoscaling groups
+```
+sds ship
+```
 ### Reset or start cluster
 ```
 sds reset all -f
