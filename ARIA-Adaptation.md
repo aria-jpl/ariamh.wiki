@@ -32,6 +32,7 @@ echo $CODE_BUCKET
 ```
 cd /data
 mkdir pkgs
+cd pkgs
 aws s3 cp s3://${CODE_BUCKET}/sds-config-aria.tbz2 .
 tar xvf sds-config-aria.tbz2
 mv sds-config-aria ~/.sds
