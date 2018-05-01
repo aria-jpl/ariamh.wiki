@@ -246,14 +246,20 @@ Filter on regex “^(?!celery)”
    ```
    Validate job was submitted and ran using the Resource Management interface (`figaro`) and Dataset FacetView (`tosca`). After the qquery job completes, you should see sling jobs downloading the SLC granules that qquery found on SciHub.
 1. Add crontab entry for operational qquery and sling of S1 SLCs on `factotum`
-```
-################################
-# qquery
-################################
-15 * * * * /home/ops/verdi/bin/python /home/ops/verdi/ops/qquery/qquery/cron.py --tag=release-20171113 --sling_tag=release-20180129 scihub > /home/ops/verdi/log/qquery-cron-scihub.log 2>&1
+   ```
+   ################################
+   # qquery
+   ################################
+   15 * * * * /home/ops/verdi/bin/python /home/ops/verdi/ops/qquery/qquery/cron.py --tag=release-20171113 --sling_tag=release-20180129 scihub > /home/ops/verdi/log/qquery-cron-scihub.log 2>&1
 
-30 * * * * /home/ops/verdi/bin/python /home/ops/verdi/ops/qquery/qquery/cron.py --tag=release-20171113 --sling_tag=release-20180129 asf > /home/ops/verdi/log/qquery-cron-asf.log 2>&1
-```
+   30 * * * * /home/ops/verdi/bin/python /home/ops/verdi/ops/qquery/qquery/cron.py --tag=release-20171113 --sling_tag=release-20180129 asf > /home/ops/verdi/log/qquery-cron-asf.log 2>&1
+   ```
+1. Import trigger rule for data extraction of incoming datasets from qquery
+   ```
+   cd ~/.sds/rules
+   sds rules import user_rule-data_extract.json 
+   ```
+   Validate `data-extract` rule was imported by clicking on "My Rules" in Dataset FacetView (`tosca`).
 
 ## Stage Ancillary Data
 
