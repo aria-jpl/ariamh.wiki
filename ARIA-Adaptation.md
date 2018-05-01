@@ -127,7 +127,7 @@ Acquisition scraper jobs runs to query ESA for new S1AB acquisitions, generates 
     * job-sling_s1_aqc_list:release-20180129
     * job-scrape_apihub-stub:release-20180129
 
-#### Install scihub_acquisition_scraper HySDS package
+#### Install HySDS package
 ```
 cd /data/pkgs
 aws s3 cp s3://${CODE_BUCKET}/container-aria-hysds_scihub_acquisition_scraper:release-20180129.sdspkg.tar .
@@ -139,7 +139,7 @@ sds pkg import container-aria-hysds_scihub_acquisition_scraper\:release-20180129
 cont="container-aria-hysds_scihub_acquisition_scraper:release-20180129"; curl -s -XPOST 'localhost:9200/job_specs/_search?pretty' -d "{\"query\": {\"term\": {\"container.raw\": \"${cont}\"}},\"fields\": []}" | grep _id | awk 'BEGIN{FS="\""}{print $4}'
 ```
 
-### Log into `factotum` and manually run submit job for SciHub scraping
+### Run remote command on `factotum` and manually run submit job for SciHub scraping
 ```
 export FACTOTUM_PVT_IP=$(grep ^FACTOTUM_PVT_IP ~/.sds/config | awk '{print $2}')
 export GRQ_PVT_IP=$(grep ^GRQ_PVT_IP ~/.sds/config | awk '{print $2}')
@@ -204,7 +204,7 @@ sds cloud storage ship_style
     * job-spyddder-extract:release-20180327
     * job-time-series:release-20180327
 
-#### Install scihub_acquisition_scraper HySDS package
+#### Install HySDS packages
 ```
 cd /data/pkgs
 aws s3 cp s3://${CODE_BUCKET}/container-aria-hysds_qquery:release-20171113.sdspkg.tar .
@@ -237,6 +237,7 @@ Filter on regex “^(?!celery)”
 1. Test qquery on ASF endpoint by manually submitting a job
    ```
    export FACTOTUM_PVT_IP=$(grep ^FACTOTUM_PVT_IP ~/.sds/config | awk '{print $2}')
+   export KEY_FILENAME=$(grep ^KEY_FILENAME ~/.sds/config | awk '{print $2}')
    ssh -i $KEY_FILENAME ops@${FACTOTUM_PVT_IP} "source ~/verdi/bin/activate; ~/verdi/ops/qquery/qquery/cron.py --tag=release-20171113 --sling_tag=release-20180129 asf"
    ```
    Validate job was submitted and ran using the Resource Management interface (`figaro`) and Dataset FacetView (`tosca`). After the qquery job completes, you should see sling jobs downloading the SLC granules that qquery found on ASF Vertex.
@@ -254,12 +255,62 @@ Filter on regex “^(?!celery)”
 
    30 * * * * /home/ops/verdi/bin/python /home/ops/verdi/ops/qquery/qquery/cron.py --tag=release-20171113 --sling_tag=release-20180129 asf > /home/ops/verdi/log/qquery-cron-asf.log 2>&1
    ```
-1. Import trigger rule for data extraction of incoming datasets from qquery
+1. Import trigger rules for data extraction of incoming datasets from qquery and retry of failed sling jobs
    ```
    cd ~/.sds/rules
-   sds rules import user_rule-data_extract.json 
+   sds rules import user_rules.json 
    ```
-   Validate `data-extract` rule was imported by clicking on "My Rules" in Dataset FacetView (`tosca`).
+   Validate `data-extract` rule was imported by clicking on "My Rules" in Dataset FacetView (`tosca`). Validate `retry-sling` rule was imported by clicking on "My Rules" in Mozart Resource Management (`figaro`) 
+
+## Setup querying and ingest of Sentinel-1 orbit and calibration files
+
+Cron runs periodically to scrape and ingest S1 orbit and calibration files from ESA.
+
+### Use sdscli tool to update the following core HySDS packages (container images and job types):
+* container-aria-hysds_s1_qc_ingest:release-20171113
+  * grq
+    * job-s1_orbit_crawler:release-20171113
+    * job-s1_calibration_crawler:release-20171113
+    * job-s1_orbit_ingest:release-20171113
+
+#### Install HySDS package
+```
+cd /data/pkgs
+aws s3 cp s3://${CODE_BUCKET}/container-aria-hysds_s1_qc_ingest:release-20171113.sdspkg.tar .
+sds pkg import container-aria-hysds_s1_qc_ingest\:release-20171113.sdspkg.tar
+```
+
+#### Verify job types were installed
+```
+cont="container-aria-hysds_s1_qc_ingest:release-20171113"; curl -s -XPOST 'localhost:9200/job_specs/_search?pretty' -d "{\"query\": {\"term\": {\"container.raw\": \"${cont}\"}},\"fields\": []}" | grep _id | awk 'BEGIN{FS="\""}{print $4}'
+```
+
+### Run remote command on `factotum` and manually run submit job for S1 orbit scraping
+```
+export FACTOTUM_PVT_IP=$(grep ^FACTOTUM_PVT_IP ~/.sds/config | awk '{print $2}')
+export GRQ_PVT_IP=$(grep ^GRQ_PVT_IP ~/.sds/config | awk '{print $2}')
+export KEY_FILENAME=$(grep ^KEY_FILENAME ~/.sds/config | awk '{print $2}')
+ssh -i $KEY_FILENAME ops@${FACTOTUM_PVT_IP} "source ~/verdi/bin/activate; ~/verdi/ops/s1_qc_ingest/cron_crawler.py --type orbit --dataset_version v1.1 --tag release-20171113 http://${GRQ_PVT_IP}:9200"
+```
+Validate job was submitted, ran, and ingests S1 orbit datasets using the Resource Management interface (`figaro`) and Dataset FacetView (`tosca`).
+
+Can then click on the Work Dir to see the live WebDAV view of the job
+Each orbit dataset gets published back into faceted search
+
+### Run remote command on `factotum` and manually run submit job for S1 orbit scraping
+```
+ssh -i $KEY_FILENAME ops@${FACTOTUM_PVT_IP} "source ~/verdi/bin/activate; ~/verdi/ops/s1_qc_ingest/cron_crawler.py --type calibration --dataset_version v1.1 --tag release-20171113 http://${GRQ_PVT_IP}:9200"
+```
+Validate job was submitted, ran, and ingests S1 calibration datasets using the Resource Management interface (`figaro`) and Dataset FacetView (`tosca`).
+
+### Setup crontab to submit S1 orbit and calibration scraper jobs periodically (replace GRQ_PVT_IP for your cluster)
+```
+############################################
+# crawl ESA for orbit and calibration files
+############################################
+0,30 * * * * $HOME/verdi/bin/python $HOME/verdi/ops/s1_qc_ingest/cron_crawler.py --type orbit --dataset_version v1.1 --tag release-20180430 http://<GRQ_PVT_IP>:9200 > $HOME/verdi/log/s1_orbit_cron_crawler.log 2>&1
+15,45 * * * * $HOME/verdi/bin/python $HOME/verdi/ops/s1_qc_ingest/cron_crawler.py --type calibration --dataset_version v1.1 --tag release-20180430 http://<GRQ_PVT_IP>:9200 > $HOME/verdi/log/s1_calibration_cron_crawler.log 2>&1
+```
 
 ## Stage Ancillary Data
 
