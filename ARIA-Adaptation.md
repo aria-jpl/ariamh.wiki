@@ -158,12 +158,7 @@ Each acquisition dataset gets published back into faceted search
 sds cloud storage ship_style
 ```
 
-### Setup crontab to submit scraper jobs periodically. Add crontab entry for operational scraping of S1 acquisitions on `factotum`
-#### ssh to factotum
-```
-ssh -i $KEY_FILENAME ops@${FACTOTUM_PVT_IP}
-```
-#### add the following entry to cron (replace FACTOTUM_PVT_IP for your cluster)
+### Setup crontab to submit scraper jobs periodically. Add crontab entry for operational scraping of S1 acquisitions on `factotum` (replace GRQ_PVT_IP for your cluster)
 ```
 ################################
 # scrapers
@@ -171,10 +166,6 @@ ssh -i $KEY_FILENAME ops@${FACTOTUM_PVT_IP}
 # cron job submitter for scrape_apihub jobs for acquisition ingest
 # opensearch API provides SLC scenes 3 hours behind UTC
 0,20,40 * * * * /home/ops/verdi/bin/python /home/ops/verdi/ops/scihub_acquisition_scraper/cron.py --tag=release-20180129 opensearch http://<GRQ_PVT_IP>:9200/grq_v1.1_acquisition-s1-iw_slc/acquisition-S1-IW_SLC > /home/ops/verdi/log/cron-scrape_apihub_opensearch.log 2>&1
-```
-#### exit out back to mozart
-```
-exit
 ```
 
 ## Setup querying and ingest of Sentinel-1A/1B IW_SLC datasets
@@ -243,16 +234,15 @@ Bug note with http://geojson.io. Do not wrap around as the geojson may be 400+ l
 1. Can also check the jobs raw from celery queues
 Filter on regex “^(?!celery)”
 1. When job is completed, you should see your new AOI in FacetView.
-1. Log into `factotum` and manually run submit job for qquery on the ASF endpoint (replace `FACTOTUM_PVT_IP` and `GRQ_PVT_IP` for your cluster)
+1. Test qquery on ASF endpoint by manually submitting a job
    ```
-   ssh -i ~/.ssh/<pem_file> ops@<FACTOTUM_PVT_IP>
-   source ~/verdi/bin/activate
-   ~/verdi/ops/qquery/qquery/cron.py --tag=release-20171113 --sling_tag=release-20180129 asf
+   export FACTOTUM_PVT_IP=$(grep ^FACTOTUM_PVT_IP ~/.sds/config | awk '{print $2}')
+   ssh -i $KEY_FILENAME ops@${FACTOTUM_PVT_IP} "source ~/verdi/bin/activate; ~/verdi/ops/qquery/qquery/cron.py --tag=release-20171113 --sling_tag=release-20180129 asf"
    ```
    Validate job was submitted and ran using the Resource Management interface (`figaro`) and Dataset FacetView (`tosca`). After the qquery job completes, you should see sling jobs downloading the SLC granules that qquery found on ASF Vertex.
-1. Manually run submit job for qquery on the SciHub enpoint
+1. Test qquery on SciHub endpoint by manually submitting a job
    ```
-   ~/verdi/ops/qquery/qquery/cron.py --tag=release-20171113 --sling_tag=release-20180129 scihub
+   ssh -i $KEY_FILENAME ops@${FACTOTUM_PVT_IP} "source ~/verdi/bin/activate; ~/verdi/ops/qquery/qquery/cron.py --tag=release-20171113 --sling_tag=release-20180129 scihub"
    ```
    Validate job was submitted and ran using the Resource Management interface (`figaro`) and Dataset FacetView (`tosca`). After the qquery job completes, you should see sling jobs downloading the SLC granules that qquery found on SciHub.
 1. Add crontab entry for operational qquery and sling of S1 SLCs on `factotum`
@@ -260,11 +250,9 @@ Filter on regex “^(?!celery)”
 ################################
 # qquery
 ################################
-15 * * * * /home/ops/verdi/bin/python /home/ops/verdi/ops/qquery/qquery/cron.py --tag=release-20171113 --slin
-g_tag=release-20180129 scihub > /home/ops/verdi/log/qquery-cron-scihub.log 2>&1
+15 * * * * /home/ops/verdi/bin/python /home/ops/verdi/ops/qquery/qquery/cron.py --tag=release-20171113 --sling_tag=release-20180129 scihub > /home/ops/verdi/log/qquery-cron-scihub.log 2>&1
 
-30 * * * * /home/ops/verdi/bin/python /home/ops/verdi/ops/qquery/qquery/cron.py --tag=release-20171113 --slin
-g_tag=release-20180129 asf > /home/ops/verdi/log/qquery-cron-asf.log 2>&1
+30 * * * * /home/ops/verdi/bin/python /home/ops/verdi/ops/qquery/qquery/cron.py --tag=release-20171113 --sling_tag=release-20180129 asf > /home/ops/verdi/log/qquery-cron-asf.log 2>&1
 ```
 
 ## Stage Ancillary Data
