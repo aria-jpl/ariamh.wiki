@@ -261,7 +261,7 @@ Filter on regex “^(?!celery)”
    sds rules import user_rules.json 
    ```
    Validate `data-extract` rule was imported by clicking on "My Rules" in Dataset FacetView (`tosca`). Validate `retry-sling` rule was imported by clicking on "My Rules" in Mozart Resource Management (`figaro`)
-1. Setup (Autoscaling groups)[https://github.com/hysds/hysds-framework/wiki/Create-AWS-Autoscaling-Group-for-Verdi#create-aws-autoscaling-group-using-the-sdscli] using `sds` CLI.
+1. Setup [Autoscaling groups](https://github.com/hysds/hysds-framework/wiki/Create-AWS-Autoscaling-Group-for-Verdi#create-aws-autoscaling-group-using-the-sdscli) using `sds` CLI.
 
 ## Setup querying and ingest of Sentinel-1 orbit and calibration files
 
