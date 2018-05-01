@@ -100,6 +100,7 @@ echo "tosca: https://$(grep ^GRQ_FQDN ~/.sds/config | awk '{print $2}')/search"
 
 #### Update `lightweight-jobs` and `spyddder-man` HySDS core packages
 ```
+cd /data/pkgs
 aws s3 cp s3://${CODE_BUCKET}/container-hysds-org_lightweight-jobs:release-20180419.sdspkg.tar .
 sds pkg import container-hysds-org_lightweight-jobs\:release-20180419.sdspkg.tar
 aws s3 cp s3://${CODE_BUCKET}/container-hysds-org_spyddder-man:release-20180129.sdspkg.tar .
@@ -128,6 +129,7 @@ Acquisition scraper jobs runs to query ESA for new S1AB acquisitions, generates 
 
 #### Install scihub_acquisition_scraper HySDS package
 ```
+cd /data/pkgs
 aws s3 cp s3://${CODE_BUCKET}/container-aria-hysds_scihub_acquisition_scraper:release-20180129.sdspkg.tar .
 sds pkg import container-aria-hysds_scihub_acquisition_scraper\:release-20180129.sdspkg.tar
 ```
@@ -137,11 +139,12 @@ sds pkg import container-aria-hysds_scihub_acquisition_scraper\:release-20180129
 cont="container-aria-hysds_scihub_acquisition_scraper:release-20180129"; curl -s -XPOST 'localhost:9200/job_specs/_search?pretty' -d "{\"query\": {\"term\": {\"container.raw\": \"${cont}\"}},\"fields\": []}" | grep _id | awk 'BEGIN{FS="\""}{print $4}'
 ```
 
-### Log into `factotum` and manually run submit job for SciHub scraping (replace `FACTOTUM_PVT_IP` and `GRQ_PVT_IP` for your cluster)
+### Log into `factotum` and manually run submit job for SciHub scraping
 ```
-ssh -i ~/.ssh/<pem_file> ops@<FACTOTUM_PVT_IP>
-source ~/verdi/bin/activate
-~/verdi/ops/scihub_acquisition_scraper/cron.py --tag=release-20180129 opensearch http://<GRQ_PVT_IP>:9200/grq_v1.1_acquisition-s1-iw_slc/acquisition-S1-IW_SLC
+export FACTOTUM_PVT_IP=$(grep ^FACTOTUM_PVT_IP ~/.sds/config | awk '{print $2}')
+export GRQ_PVT_IP=$(grep ^GRQ_PVT_IP ~/.sds/config | awk '{print $2}')
+export KEY_FILENAME=$(grep ^KEY_FILENAME ~/.sds/config | awk '{print $2}')
+ssh -i $KEY_FILENAME ops@${FACTOTUM_PVT_IP} "source ~/verdi/bin/activate; ~/verdi/ops/scihub_acquisition_scraper/cron.py --tag=release-20180129 opensearch http://${GRQ_PVT_IP}:9200/grq_v1.1_acquisition-s1-iw_slc/acquisition-S1-IW_SLC"
 ```
 Validate job was submitted, ran, and ingests S1 acquisitions using the Resource Management interface (`figaro`) and Dataset FacetView (`tosca`).
 
@@ -151,19 +154,16 @@ Each acquisition dataset gets published back into faceted search
 ### Update s3 bucket with static website hosting enabled
 
 ### Setup CSS index-style of s3 bucket
-
-Only for older versions, need to update sdscli command line tool
-````
-rm ~/mozart/ops/sdscli/  (soft link)
-git clone https://github.com/sdskit/sdscli
-pip install -e .
-````
-Then update the CSS for the s3 bucket
 ```
 sds cloud storage ship_style
 ```
 
-### Setup crontab to submit scraper jobs periodically. Add crontab entry for operational scraping of S1 acquisitions on `factotum` (replace FACTOTUM_PVT_IP for your cluster)
+### Setup crontab to submit scraper jobs periodically. Add crontab entry for operational scraping of S1 acquisitions on `factotum`
+#### ssh to factotum
+```
+ssh -i $KEY_FILENAME ops@${FACTOTUM_PVT_IP}
+```
+#### add the following entry to cron (replace FACTOTUM_PVT_IP for your cluster)
 ```
 ################################
 # scrapers
@@ -171,6 +171,10 @@ sds cloud storage ship_style
 # cron job submitter for scrape_apihub jobs for acquisition ingest
 # opensearch API provides SLC scenes 3 hours behind UTC
 0,20,40 * * * * /home/ops/verdi/bin/python /home/ops/verdi/ops/scihub_acquisition_scraper/cron.py --tag=release-20180129 opensearch http://<GRQ_PVT_IP>:9200/grq_v1.1_acquisition-s1-iw_slc/acquisition-S1-IW_SLC > /home/ops/verdi/log/cron-scrape_apihub_opensearch.log 2>&1
+```
+#### exit out back to mozart
+```
+exit
 ```
 
 ## Setup querying and ingest of Sentinel-1A/1B IW_SLC datasets
@@ -211,6 +215,7 @@ sds cloud storage ship_style
 
 #### Install scihub_acquisition_scraper HySDS package
 ```
+cd /data/pkgs
 aws s3 cp s3://${CODE_BUCKET}/container-aria-hysds_qquery:release-20171113.sdspkg.tar .
 sds pkg import container-aria-hysds_qquery\:release-20171113.sdspkg.tar
 aws s3 cp s3://${CODE_BUCKET}/container-hysds-org_create_aoi:release-20180306.sdspkg.tar .
