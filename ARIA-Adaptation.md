@@ -70,16 +70,14 @@ fab -f ~/.sds/cluster.py -R factotum,verdi update_aria_packages
 ```
 sds reset all -f
 ```
-### In AWS console, open up https/443 port for web UIs
-
-### Update user/passwd for mozart/figaro
-```
-vi ~/.sds/config # Include hash of password
-sds update all -f
-````
 
 ### Can now test accessing the Web UIs
-https://ip_mozart/figaro
+* In AWS console, open up https/443 port for web UIs
+* the following commands will give you your web UI URLs
+```
+echo "figaro: https://$(grep ^MOZART_FQDN ~/.sds/config | awk '{print $2}')/figaro"
+echo "tosca: https://$(grep ^GRQ_FQDN ~/.sds/config | awk '{print $2}')/search"
+```
 
 ### Use sdscli tool to update the following core HySDS packages (container images and job types):
 * container-hysds-org_lightweight-jobs:release-20180419
