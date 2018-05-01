@@ -308,8 +308,8 @@ Validate job was submitted, ran, and ingests S1 calibration datasets using the R
 ############################################
 # crawl ESA for orbit and calibration files
 ############################################
-0,30 * * * * $HOME/verdi/bin/python $HOME/verdi/ops/s1_qc_ingest/cron_crawler.py --type orbit --dataset_version v1.1 --tag release-20180430 http://<GRQ_PVT_IP>:9200 > $HOME/verdi/log/s1_orbit_cron_crawler.log 2>&1
-15,45 * * * * $HOME/verdi/bin/python $HOME/verdi/ops/s1_qc_ingest/cron_crawler.py --type calibration --dataset_version v1.1 --tag release-20180430 http://<GRQ_PVT_IP>:9200 > $HOME/verdi/log/s1_calibration_cron_crawler.log 2>&1
+0,30 * * * * $HOME/verdi/bin/python $HOME/verdi/ops/s1_qc_ingest/cron_crawler.py --type orbit --dataset_version v1.1 --tag release-20171113 http://<GRQ_PVT_IP>:9200 > $HOME/verdi/log/s1_orbit_cron_crawler.log 2>&1
+15,45 * * * * $HOME/verdi/bin/python $HOME/verdi/ops/s1_qc_ingest/cron_crawler.py --type calibration --dataset_version v1.1 --tag release-20171113 http://<GRQ_PVT_IP>:9200 > $HOME/verdi/log/s1_calibration_cron_crawler.log 2>&1
 ```
 
 ## Stage Ancillary Data
@@ -328,31 +328,31 @@ DEMs are used by ISCE in the interferogram processing, geolocation and water mas
 
 ## Set up L2 Interferogram processing pipelines
 
-### Use sdscli tool to import the following job type packages (Docker images):
+### Use sdscli tool to update the following core HySDS packages (container images and job types):
 * container-aria-hysds_ariamh:release-20180327
-* container-aria-hysds_s1_qc_ingest:release-20171113
-* hysds-io-sciflo-s1-ifg:release-20180327
-* hysds-io-sciflo-ifg-stitcher:release-20180327
-* hysds-io-sciflo-topsapp-ifg:release-20180327
+  * grq
+    * job-sciflo-topsapp-slcp:release-20180327
+    * job-s1-validate-ts:release-20180327
+    * job-reprocess-s1-ifg:release-20180327
+    * job-s1-validate-ifg:release-20180327
+    * job-sciflo-validated-stitcher:release-20180327
+    * job-sciflo-s1-ifg:release-20180327
+    * job-audit-slcp:release-20180327
+    * job-ml-predictor:release-20180327
+    * job-ml-feature-extractor:release-20180327
+    * job-audit-ifg:release-20180327
 
+#### Install HySDS package
+```
+cd /data/pkgs
+aws s3 cp s3://${CODE_BUCKET}/container-aria-hysds_ariamh:release-20180327.sdspkg.tar .
+sds pkg import container-aria-hysds_ariamh\:release-20180327.sdspkg.tar
+```
 
-## Set up L2 Interferogram processing pipelines
-
-### Use sdscli tool to import the following job types Docker images:
-* hysds-io-time-series_stitched:release-20180327
-* hysds-io-s1-validate-ts:release-20180327
-* hysds-io-time-series:release-20180327
-* hysds-io-coverage-report:release-20180419
-
-## Set up Urgent Response pipeline
-
-### Use sdscli tool to import the following job type packages (Docker images):
-* hysds-io-sciflo-s1-slcp-mrpe:release-20180327
-* hysds-io-sciflo-s1-slcp:release-20180327
-* hysds-io-slcp2cod_network_selector:master
-* hysds-io-sciflo-topsapp-slcp:release-20180327
-* COD
-* LAR
+#### Verify job types were installed
+```
+cont="container-aria-hysds_ariamh:release-20180327"; curl -s -XPOST 'localhost:9200/job_specs/_search?pretty' -d "{\"query\": {\"term\": {\"container.raw\": \"${cont}\"}},\"fields\": []}" | grep _id | awk 'BEGIN{FS="\""}{print $4}'
+```
 
 ## Set up Earthquake Notifications and Triggers
 
