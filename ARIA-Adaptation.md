@@ -66,7 +66,7 @@ sds update all -f
 ```
 fab -f ~/.sds/cluster.py -R factotum,verdi update_aria_packages
 ```
-### ship out code configuration bundles for Autoscaling groups
+### ship out code configuration bundles for Autoscaling groups. Updates the verdi configuration to convey which queues verdi workers register to.
 ```
 sds ship
 ```
