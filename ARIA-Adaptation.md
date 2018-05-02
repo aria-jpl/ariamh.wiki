@@ -259,7 +259,7 @@ Filter on regex “^(?!celery)”
 
    30 * * * * /home/ops/verdi/bin/python /home/ops/verdi/ops/qquery/qquery/cron.py --tag=release-20171113 --sling_tag=release-20180129 asf > /home/ops/verdi/log/qquery-cron-asf.log 2>&1
    ```
-1. Import trigger rules for data extraction of incoming datasets from qquery and retry of failed sling jobs
+1. Back on `mozart`, import trigger rules for data extraction of incoming datasets from qquery and retry of failed sling jobs
    ```
    cd ~/.sds/rules
    sds rules import user_rules.json 
