@@ -172,7 +172,7 @@ sds cloud storage ship_style
 0,20,40 * * * * /home/ops/verdi/bin/python /home/ops/verdi/ops/scihub_acquisition_scraper/cron.py --tag=release-20180129 opensearch http://<GRQ_PVT_IP>:9200/grq_v1.1_acquisition-s1-iw_slc/acquisition-S1-IW_SLC > /home/ops/verdi/log/cron-scrape_apihub_opensearch.log 2>&1
 ```
 
-## Setup querying and ingest of Sentinel-1A/1B IW_SLC datasets
+## Setup creating AOI, querying, and ingest of Sentinel-1A/1B IW_SLC datasets
 
 ### Use sdscli tool to update the following core HySDS packages (container images and job types):
 * container-aria-hysds_qquery:release-20171113
