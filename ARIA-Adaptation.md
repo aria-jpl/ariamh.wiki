@@ -44,7 +44,7 @@ chmod 600 ~/.sds/config
 ```
 ### Copy ARIA adaptation repositories
 ```
-cp -r ~/.sds/repos/* ~/mozart/ops/
+cp -rf ~/.sds/repos/* ~/mozart/ops/
 ```
 ### Add configuration for SciHub and URS credentials
 ```
