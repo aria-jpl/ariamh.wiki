@@ -359,6 +359,12 @@ sds pkg import container-aria-hysds_ariamh\:release-20180327.sdspkg.tar
 cont="container-aria-hysds_ariamh:release-20180327"; curl -s -XPOST 'localhost:9200/job_specs/_search?pretty' -d "{\"query\": {\"term\": {\"container.raw\": \"${cont}\"}},\"fields\": []}" | grep _id | awk 'BEGIN{FS="\""}{print $4}'
 ```
 
+#### Ingest Phase Unwrapping Quality Predictor
+```
+cd ~/.sds/files
+~/mozart/ops//hysds/scripts/ingest_dataset.py predictor_model-phunw_clfv1.0_datav3.0_featv3.0-ops-train-predictor/ ~/mozart/etc/datasets.json
+```
+
 ## Set up Earthquake Notifications and Triggers
 
 ### USGS NEIC PDL
